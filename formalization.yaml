@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "New lower bounds for off-diagonal van der Waerden numbers W(3, t) (31 <= t <= 37)"
+  description: >-
+    Kernel-verified Lean 4 proofs (decide +kernel, zero sorry, zero native_decide)
+    establishing seven consecutive new lower bounds on the off-diagonal two-color
+    van der Waerden numbers W(3, t) = w(2; 3, t) (OEIS A171081):
+    W(3, 31) > 954, W(3, 32) > 1014, W(3, 33) > 1088, W(3, 34) > 1150,
+    W(3, 35) > 1212, W(3, 36) > 1267, and W(3, 37) > 1341, improving the
+    previous best audited bounds by a cumulative +29 integers (including +5 over
+    PALOMAR-2026-12-06-000048 for W(3, 33)).
+  authors:
+    - name: "Rodrigue ROLAND"
+      orcid: "0009-0007-1319-7083"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Rodrigue ROLAND"
+      orcid: "0009-0007-1319-7083"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D10", "11B25"]
+
+sources:
+  - title: "Seven consecutive new lower bounds for off-diagonal van der Waerden numbers W(3, t) (31 <= t <= 37)"
+    authors:
+      - "Rodrigue ROLAND"
+    type: original-proof
+    location: "https://github.com/rodrigueroland/vdw-exact-values-and-lower-bounds"
+    relationship: other
+  - title: "OEIS Sequence A171081: Van der Waerden numbers w(2; 3, n)"
+    id: "https://oeis.org/A171081"
+    type: other
+    location: "https://oeis.org/A171081"
+    relationship: background
+  - title: "formal-conjectures: Ben Green's Open Problem 14 (Green14)"
+    id: "https://github.com/google-deepmind/formal-conjectures"
+    type: formalization
+    location: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: background
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "PALOMAR-2026-12-06-000048"
+    relationship: supersedes
+    note: "Improves W(3, 33) > 1083 to W(3, 33) > 1088 (+5) and extends the same Green14 formalization framework to seven consecutive bounds 31 <= t <= 37."
+
+status:
+  scope: >-
+    Proves W 3 31 > 954, W 3 32 > 1014, W 3 33 > 1088, W 3 34 > 1150,
+    W 3 35 > 1212, W 3 36 > 1267, and W 3 37 > 1341 for the Green14.W
+    definition matching google-deepmind/formal-conjectures, using explicit
+    bit-encoded witness colorings verified by Lean 4 decide +kernel and
+    bridged to Mathlib's Hales-Jewett / sInf definitions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Google Gemini (Antigravity)"]
+      framework: "Antigravity"
+      tool_setup: "Parallel Rust weighted local-search solver (DDFW/LiWeT) with SAT large-neighborhood repair for witness discovery, plus AI-assisted Lean 4 formalization verified by lean v4.36.0."
+      cost:
+        wall_time: "~2 hours"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Iterative solver optimization, witness verification, and Lean 4 kernel certificate generation."
+  spend_usd: "subscription-based"
+  notes: "Human-directed search and formalization workflow with AI agent assistance (Antigravity / Google Gemini); every certificate is independently checked by the Lean 4 kernel."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Rodrigue ROLAND"
+  notes: "All seven witness colorings were independently verified by a standalone Python bitboard checker and by Lean 4 v4.36.0 (StandaloneKernelCerts.lean exits 0 with decide +kernel, zero sorry, zero native_decide)."
+
+alignment:
+  namespace: "Green14"
+  statements:
+    - source: "W(3, 31) > 954"
+      lean: "Green14.W_3_31_gt_954"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement matching Green14.W."
+    - source: "W(3, 32) > 1014"
+      lean: "Green14.W_3_32_gt_1014"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement matching Green14.W."
+    - source: "W(3, 33) > 1088"
+      lean: "Green14.W_3_33_gt_1088"
+      module: "Challenge"
+      status: "proved"
+      note: "Supersedes PALOMAR-2026-12-06-000048 (W(3, 33) > 1083)."
+    - source: "W(3, 34) > 1150"
+      lean: "Green14.W_3_34_gt_1150"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement matching Green14.W."
+    - source: "W(3, 35) > 1212"
+      lean: "Green14.W_3_35_gt_1212"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement matching Green14.W."
+    - source: "W(3, 36) > 1267"
+      lean: "Green14.W_3_36_gt_1267"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement matching Green14.W."
+    - source: "W(3, 37) > 1341"
+      lean: "Green14.W_3_37_gt_1341"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement matching Green14.W."
+
+acknowledgements: >-
+  Finite-existence and certificate bridge in VdWProofs.lean adapted from
+  Dominic Dabish's Apache-2.0 Green14 formalization (@Deldor14) in
+  formal-conjectures; Mathlib and Lean 4.
