@@ -1,0 +1,24 @@
+name = "vdw_3_31_to_37"
+version = "0.1.0"
+defaultTargets = ["StandaloneKernelCerts", "VdWProofs", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0-rc2"
+
+[[lean_lib]]
+name = "StandaloneKernelCerts"
+roots = ["StandaloneKernelCerts"]
+
+[[lean_lib]]
+name = "VdWProofs"
+roots = ["VdWProofs"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

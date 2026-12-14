@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Green14.W_3_31_gt_954",
+    "Green14.W_3_32_gt_1014",
+    "Green14.W_3_33_gt_1088",
+    "Green14.W_3_34_gt_1150",
+    "Green14.W_3_35_gt_1212",
+    "Green14.W_3_36_gt_1267",
+    "Green14.W_3_37_gt_1341"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
